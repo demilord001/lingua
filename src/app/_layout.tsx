@@ -1,11 +1,48 @@
 import '../global.css';
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { ClerkProvider, useAuth } from '@clerk/expo';
+import { tokenCache } from '@clerk/expo/token-cache';
+import { DefaultTheme, router, Stack, ThemeProvider, useSegments } from 'expo-router';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
 
 SplashScreen.preventAutoHideAsync();
+
+const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
+
+if (!publishableKey) {
+  throw new Error('Add EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY to the .env file');
+}
+
+function AuthRouter() {
+  const { isLoaded, isSignedIn } = useAuth();
+  const segments = useSegments();
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    const isAuthRoute = segments[0] === 'sign-in' || segments[0] === 'sign-up';
+    const isOnboardingRoute = segments[0] === 'onboarding';
+    const isHomeRoute = segments[0] === '(tabs)';
+
+    if (isSignedIn && (isAuthRoute || isOnboardingRoute)) {
+      router.replace('/');
+    } else if (!isSignedIn && isHomeRoute) {
+      router.replace('/onboarding');
+    }
+  }, [isLoaded, isSignedIn, segments]);
+
+  if (!isLoaded) return null;
+
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="onboarding" />
+      <Stack.Screen name="sign-up" />
+      <Stack.Screen name="sign-in" />
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -23,11 +60,9 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="onboarding" />
-      </Stack>
+      <ClerkProvider publishableKey={publishableKey!} tokenCache={tokenCache}>
+        <AuthRouter />
+      </ClerkProvider>
     </ThemeProvider>
   );
 }

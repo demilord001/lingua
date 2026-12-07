@@ -1,5 +1,6 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { Colors } from '@/constants/theme';
+import { images } from '@/constants/images';
 
 export default function AppTabs() {
   const colors = Colors.light;
@@ -12,7 +13,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/home.png')}
+          src={images.tabHome}
           renderingMode="template"
         />
       </NativeTabs.Trigger>
@@ -20,7 +21,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="explore">
         <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
+          src={images.tabExplore}
           renderingMode="template"
         />
       </NativeTabs.Trigger>

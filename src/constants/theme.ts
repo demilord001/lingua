@@ -13,5 +13,6 @@ export const Fonts = Platform.select({
 });
 export const Spacing = { half: spacing.xs / 2, one: spacing.xs, two: spacing.sm, three: spacing.md, four: spacing.lg, five: spacing.xl, six: spacing.xxxl } as const;
 export { colors, fontFamily, spacing, typography };
+export type { TypographyToken } from '@/theme/typography';
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;

@@ -56,7 +56,7 @@ export default function OnboardingScreen() {
             />
           </View>
 
-          <Link href="/" asChild>
+          <Link href="/sign-up" asChild>
             <Pressable className="mt-12 min-h-14 w-full flex-row items-center justify-center rounded-3xl bg-brand-purple px-8 py-4">
               <Text className="h4 text-white">Get Started</Text>
               <Text className="absolute right-8 text-[40px] font-light leading-8 text-white">
