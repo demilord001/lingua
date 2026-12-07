@@ -1,9 +1,39 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+
+
+@theme {
+  --color-brand-purple: #6c4ef5;
+  --color-brand-deep-purple: #5b3bf6;
+  --color-brand-blue: #4d8bff;
+  --color-brand-green: #21c16b;
+  --color-success: #21c16b;
+  --color-warning: #ffc800;
+  --color-streak: #ff8a00;
+  --color-error: #ff4d4f;
+  --color-info: #4d8bff;
+  --color-text-primary: #0d132b;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-surface: #f6f7fb;
+  --color-background: #ffffff;
+  --font-poppins: 'Poppins-Regular';
+  --font-poppins-medium: 'Poppins-Medium';
+  --font-poppins-semibold: 'Poppins-SemiBold';
+  --font-poppins-bold: 'Poppins-Bold';
 }
+
+@utility font-poppins { font-family: 'Poppins-Regular'; }
+@utility font-poppins-medium { font-family: 'Poppins-Medium'; }
+@utility font-poppins-semibold { font-family: 'Poppins-SemiBold'; }
+@utility font-poppins-bold { font-family: 'Poppins-Bold'; }
+@utility h1 { font-family: 'Poppins-Bold'; font-size: 32px; line-height: 38px; }
+@utility h2 { font-family: 'Poppins-SemiBold'; font-size: 24px; line-height: 31px; }
+@utility h3 { font-family: 'Poppins-SemiBold'; font-size: 20px; line-height: 26px; }
+@utility h4 { font-family: 'Poppins-Medium'; font-size: 16px; line-height: 22px; }
+@utility text-body-large { font-family: 'Poppins-Regular'; font-size: 16px; line-height: 26px; }
+@utility text-body-medium { font-family: 'Poppins-Regular'; font-size: 14px; line-height: 22px; }
+@utility text-body-small { font-family: 'Poppins-Regular'; font-size: 13px; line-height: 21px; }
+@utility text-caption { font-family: 'Poppins-Regular'; font-size: 11px; line-height: 15px; }
